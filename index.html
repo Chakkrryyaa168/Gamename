@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Catch My Heart ❤️ — Test Mer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Floating background hearts (decorative) -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- ════════════════════════════════════
+       START SCREEN
+  ════════════════════════════════════ -->
+  <div class="screen" id="startScreen">
+    <div class="glass-card start-card">
+      <div class="title-lockup">
+        <span class="title-eyebrow">Game</span>
+        <h1 class="game-title">Test Mer</h1>
+        <p class="game-subtitle">Catch the <span class="heart-pulse">❤️</span></p>
+      </div>
+      <p class="start-message">"Can you catch enough hearts<br>to unlock a secret message?"</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btnStart">Start Game</button>
+        <button class="btn btn-ghost" id="btnHow">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       HOW TO PLAY SCREEN
+  ════════════════════════════════════ -->
+  <div class="screen hidden" id="howScreen">
+    <div class="glass-card how-card">
+      <h2 class="section-title">How to Play</h2>
+      <ul class="how-list">
+        <li><span class="icon">🎮</span><span>Move basket with <strong>← →</strong> or <strong>A / D</strong> keys</span></li>
+        <li><span class="icon">👆</span><span>On mobile, tap the <strong>on-screen buttons</strong></span></li>
+        <li><span class="icon">❤️</span><span>Catch <strong>pink hearts</strong> for <strong>+1 point</strong></span></li>
+        <li><span class="icon">💛</span><span>Catch <strong>golden hearts</strong> for <strong>+5 points</strong></span></li>
+        <li><span class="icon">💔</span><span>Avoid <strong>broken hearts</strong> — they cost a life!</span></li>
+        <li><span class="icon">⏱️</span><span>You have <strong>60 seconds</strong> and <strong>3 lives</strong></span></li>
+        <li><span class="icon">🚀</span><span>Hearts fall <strong>faster</strong> as time goes on</span></li>
+      </ul>
+      <button class="btn btn-primary" id="btnBackFromHow">← Back</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       GAME SCREEN
+  ════════════════════════════════════ -->
+  <div class="screen hidden" id="gameScreen">
+    <!-- HUD -->
+    <div class="hud glass-hud">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="scoreDisplay">0</span>
+      </div>
+      <div class="hud-item hud-center">
+        <span class="hud-label">Lives</span>
+        <span class="hud-value" id="livesDisplay">❤️❤️❤️</span>
+      </div>
+      <div class="hud-item hud-right">
+        <span class="hud-label">Time</span>
+        <span class="hud-value" id="timerDisplay">60s</span>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <button class="ctrl-btn" id="btnLeft" aria-label="Move left">◀</button>
+      <button class="ctrl-btn" id="btnRight" aria-label="Move right">▶</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       GAME OVER MODAL
+  ════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="gameOverModal">
+    <div class="glass-card modal-card">
+      <h2 class="modal-title" id="modalTitle">Game Over</h2>
+      <div class="score-reveal">
+        <div class="score-big" id="finalScore">0</div>
+        <div class="score-sub">hearts caught: <span id="heartsCaught">0</span></div>
+      </div>
+      <div class="secret-message glass-message" id="secretMessage"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btnRestart">Play Again 💖</button>
+        <button class="btn btn-ghost" id="btnHome">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti container -->
+  <div id="confettiContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
